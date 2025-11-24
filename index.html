@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero & Traditional Ingredients - Complete Market Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #5a5a5a;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #ffeef8 0%, #e8f4ff 100%);
+            border-radius: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #a66b96;
+            margin-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #6b8ca3;
+            font-weight: 300;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            background: #fafafa;
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 4px solid #b87fa8;
+        }
+
+        .section:nth-child(even) {
+            border-left-color: #82b8a8;
+        }
+
+        .section:nth-child(3n) {
+            border-left-color: #8fa8c8;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #b87fa8;
+            margin-bottom: 25px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #6b8ca3;
+            margin: 30px 0 15px 0;
+            font-weight: 500;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .product-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(212, 165, 196, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(166, 107, 150, 0.2);
+        }
+
+        .product-name {
+            font-size: 1.2em;
+            color: #a66b96;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.4em;
+            color: #b5d4c8;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .product-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #ffeef8;
+            color: #a66b96;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #ffeef8 0%, #f0e8ff 100%);
+        }
+
+        th {
+            padding: 18px;
+            text-align: left;
+            color: #a66b96;
+            font-weight: 500;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #f5f5f5;
+            color: #6a6a6a;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .rating {
+            color: #ffc4d6;
+            font-size: 1.1em;
+        }
+
+        .check {
+            color: #4caf50;
+            font-weight: 700;
+            font-size: 1.3em;
+        }
+
+        .cross {
+            color: #e57373;
+            opacity: 0.9;
+            font-weight: 700;
+            font-size: 1.3em;
+        }
+
+        .ingredient-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .ingredient-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .ingredient-item.positive {
+            border-left: 3px solid #82b8a8;
+        }
+
+        .ingredient-item.negative {
+            border-left: 3px solid #e57373;
+            opacity: 0.7;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f8f5 0%, #ffeef8 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #82b8a8;
+        }
+
+        .critical-box {
+            background: linear-gradient(135deg, #ffe8e8 0%, #fff0e8 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #e57373;
+        }
+
+        .critical-box h3 {
+            color: #e57373;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .winner-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd6e8 0%, #c8d4e8 100%);
+            color: #a66b96;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+
+        .recommendation-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(212, 165, 196, 0.15);
+        }
+
+        .recommendation-box h4 {
+            color: #a66b96;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        .recommendation-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .recommendation-box li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .recommendation-box li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            font-size: 1.1em;
+        }
+
+        .value-score {
+            display: inline-block;
+            background: #e8f4ff;
+            color: #9db4c8;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .comparison-label {
+            font-size: 0.85em;
+            color: #6b8ca3;
+            margin-bottom: 8px;
+        }
+
+        .comparison-value {
+            font-size: 1.3em;
+            color: #a66b96;
+            font-weight: 600;
+        }
+
+        .emoji {
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .alert-badge {
+            display: inline-block;
+            background: #e57373;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+
+        .opportunity-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #82b8a8 0%, #b5d4c8 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #82b8a8 0%, #b5d4c8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 12px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HERO & TRADITIONAL INGREDIENTS</h1>
+            <p class="subtitle">Complete Market Analysis & Competitive Advantage Blueprint</p>
+        </header>
+
+        <!-- Part 11: Ingredient Presence Matrix - Bakuchiol -->
+        <div class="section">
+            <h2><span class="emoji">📊</span>Hero Ingredient: BAKUCHIOL Analysis</h2>
+            
+            <div class="critical-box">
+                <h3>🚨 CRITICAL FINDING</h3>
+                <p style="font-size: 1.2em; font-weight: 500; margin-top: 15px;">
+                    NONE of the current market products OR OEM formulas contain Bakuchiol!
+                </p>
+                <p style="font-size: 1.3em; font-weight: 600; margin-top: 20px; color: #82b8a8;">
+                    This is OUR UNIQUE OPPORTUNITY to be the FIRST in the market! 🎯
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Bakuchiol Present?</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>VNI - Gel Mousse</strong></td>
+                        <td><span class="cross">❌</span> NOT present</td>
+                        <td>NOT present in formula</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zelco - Feminine Gel Wash</strong></td>
+                        <td><span class="cross">❌</span> NOT present</td>
+                        <td>NOT present in formula</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Good Virtues Co.</strong></td>
+                        <td><span class="cross">❌</span> NOT present</td>
+                        <td>NOT present in formula</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cosmoderm - Manjakani</strong></td>
+                        <td><span class="cross">❌</span> NOT present</td>
+                        <td>NOT present in formula</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nuetraa - SIS' V</strong></td>
+                        <td><span class="cross">❌</span> NOT present</td>
+                        <td>NOT present in formula</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="winner-badge">🏆 MARKET OPPORTUNITY: Be the FIRST with Bakuchiol!</div>
+        </div>
+
+        <!-- Traditional Herbs Breakdown -->
+        <div class="section">
+            <h2><span class="emoji">🌿</span>Traditional Herbs Breakdown</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Habbatus Sauda (Black Seed)</th>
+                        <th>Daun Sirih (Betel Leaf)</th>
+                        <th>Pegaga (Centella)</th>
+                        <th>Manjakani (Oak Gall)</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>VNI - Gel Mousse</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="value-score">1/4 (25%)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zelco - Feminine Gel Wash</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="value-score">0/4 (0%)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Good Virtues Co.</strong></td>
+                        <td><span class="check">✅</span> Organic</td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="value-score">1/4 (25%)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cosmoderm - Manjakani</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span> Piper Betle</td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span> 99% conc.</td>
+                        <td><span class="value-score">2/4 (40%)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nuetraa - SIS' V</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span> Betel Extract</td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span> Quercus Infectoria</td>
+                        <td><span class="value-score">2/4 (40%)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <h3 style="color: #a66b96; margin-top: 0;">Key Finding</h3>
+                <p style="font-size: 1.1em; font-weight: 500;">
+                    NONE of the products have ALL 4 traditional herbs together!<br>
+                    Best competitors only achieve 40% completeness.
+                </p>
+            </div>
+        </div>
+
+        <!-- Part 12: Traditional Herbs Market Analysis -->
+        <div class="section">
+            <h2><span class="emoji">📈</span>Traditional Herbs Market Analysis</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <div class="comparison-label">Manjakani</div>
+                    <div class="comparison-value">40%</div>
+                    <p style="margin-top: 10px;"><span class="rating">⭐⭐⭐⭐⭐</span></p>
+                    <p style="font-size: 0.85em; margin-top: 5px;">Cosmoderm, Nuetraa</p>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Betel Leaf</div>
+                    <div class="comparison-value">40%</div>
+                    <p style="margin-top: 10px;"><span class="rating">⭐⭐⭐⭐</span></p>
+                    <p style="font-size: 0.85em; margin-top: 5px;">Cosmoderm, Nuetraa</p>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Black Seed</div>
+                    <div class="comparison-value">20%</div>
+                    <p style="margin-top: 10px;"><span class="rating">⭐⭐⭐</span></p>
+                    <p style="font-size: 0.85em; margin-top: 5px;">Good Virtues only</p>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Centella</div>
+                    <div class="comparison-value">20%</div>
+                    <p style="margin-top: 10px;"><span class="rating">⭐⭐⭐</span></p>
+                    <p style="font-size: 0.85em; margin-top: 5px;">VNI only</p>
+                </div>
+            </div>
+
+            <h3>Detailed Traditional Herbs Breakdown</h3>
+
+            <div class="recommendation-box">
+                <h4>1. Habbatus Sauda (Black Seed / Nigella Sativa)</h4>
+                <p><strong>Benefits:</strong> Anti-inflammatory, healing, antimicrobial</p>
+                <p style="margin-top: 10px;"><strong>Market Presence:</strong> Only 1/5 products (20%)</p>
+                <div style="margin-top: 15px;">
+                    <p><strong>Products:</strong></p>
+                    <p style="margin-top: 5px;">✅ Good Virtues Co. - Organic Black Seed Oil</p>
+                    <p>❌ All others - Not present</p>
+                </div>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>2. Daun Sirih (Betel Leaf / Piper Betle)</h4>
+                <p><strong>Benefits:</strong> Antimicrobial, traditional vaginal tightening, odor control</p>
+                <p style="margin-top: 10px;"><strong>Market Presence:</strong> 2/5 products (40%)</p>
+                <div style="margin-top: 15px;">
+                    <p><strong>Products:</strong></p>
+                    <p style="margin-top: 5px;">✅ Cosmoderm - Piper Betle Extract (99% claim)</p>
+                    <p>✅ Nuetraa - Betel Extract</p>
+                </div>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>3. Pegaga (Centella Asiatica / Gotu Kola)</h4>
+                <p><strong>Benefits:</strong> Wound healing, anti-inflammatory, collagen production, skin firming</p>
+                <p style="margin-top: 10px;"><strong>Market Presence:</strong> Only 1/5 products (20%)</p>
+                <div style="margin-top: 15px;">
+                    <p><strong>Products:</strong></p>
+                    <p style="margin-top: 5px;">✅ VNI - Centella Asiatica Extract</p>
+                    <p>❌ All others - Not present</p>
+                </div>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>4. Manjakani (Oak Gall / Quercus Infectoria) ⭐ MOST POPULAR</h4>
+                <p><strong>Benefits:</strong> Tightening, firming, astringent, antimicrobial</p>
+                <p style="margin-top: 10px;"><strong>Market Presence:</strong> 2/5 products (40%)</p>
+                <div style="margin-top: 15px;">
+                    <p><strong>Products:</strong></p>
+                    <p style="margin-top: 5px;">✅ Cosmoderm - Quercus Infectoria Extract (99% concentration)</p>
+                    <p>✅ Nuetraa - Quercus Infectoria Extract</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 13: Competitive Opportunity Score -->
+        <div class="section">
+            <h2><span class="emoji">🏆</span>Competitive Opportunity Score</h2>
+            
+            <div class="critical-box">
+                <h3>🚨 GAME-CHANGING INSIGHT</h3>
+                <p style="font-size: 1.2em; font-weight: 500; margin-top: 15px;">
+                    The BEST competitor only has 40% of our required ingredients!
+                </p>
+                <p style="font-size: 1.3em; font-weight: 600; margin-top: 20px; color: #82b8a8;">
+                    If we add all 5 ingredients, we'll be 100% UNIQUE in the market!
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Bakuchiol</th>
+                        <th>Black Seed</th>
+                        <th>Betel Leaf</th>
+                        <th>Centella</th>
+                        <th>Manjakani</th>
+                        <th>TOTAL Score</th>
+                        <th>Completeness</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: linear-gradient(135deg, #e8f8f5 0%, #ffeef8 50%);">
+                        <td><strong>Your Requirements</strong></td>
+                        <td><span class="check">✅</span> MUST</td>
+                        <td><span class="check">✅</span> MUST</td>
+                        <td><span class="check">✅</span> MUST</td>
+                        <td><span class="check">✅</span> MUST</td>
+                        <td><span class="check">✅</span> MUST</td>
+                        <td><span class="value-score">5/5</span></td>
+                        <td><strong>100%</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>VNI (current)</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="value-score">1/5</span></td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zelco (current)</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="value-score">0/5</span></td>
+                        <td>0%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Good Virtues</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="value-score">1/5</span></td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cosmoderm</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="value-score">2/5</span></td>
+                        <td>40%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nuetraa</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="value-score">2/5</span></td>
+                        <td>40%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 30px;">
+                <h3>Visual Completeness Comparison</h3>
+                <div style="margin: 20px 0;">
+                    <p style="margin-bottom: 10px;"><strong>Your Target Product:</strong></p>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: 100%;">100% Complete</div>
+                    </div>
+                </div>
+                <div style="margin: 20px 0;">
+                    <p style="margin-bottom: 10px;"><strong>Best Competitors (Cosmoderm & Nuetraa):</strong></p>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: 40%;">40% Complete</div>
+                    </div>
+                </div>
+                <div style="margin: 20px 0;">
+                    <p style="margin-bottom: 10px;"><strong>VNI (Current):</strong></p>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: 20%;">20% Complete</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 14: Balancing Herbs Detailed Analysis -->
+        <div class="section">
+            <h2><span class="emoji">🌸</span>Balancing Herbs Detailed Analysis</h2>
+
+            <h3>Moisturizing Herbs Comparison</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>VNI</th>
+                        <th>Zelco</th>
+                        <th>Good Virtues</th>
+                        <th>Cosmoderm</th>
+                        <th>Nuetraa</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Aloe Vera</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td>Deep hydration, healing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Glycerin</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Moisture retention</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Betaine</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Osmolyte, hydration</td>
+                    </tr>
+                    <tr style="background: #fffaf0;">
+                        <td><strong>Hyaluronic Acid</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Long-lasting hydration ⭐</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Propylene Glycol</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Humectant</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="opportunity-badge">💡 OPPORTUNITY: Nobody has Hyaluronic Acid!</div>
+
+            <h3 style="margin-top: 40px;">Soothing Herbs Comparison</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>VNI</th>
+                        <th>Zelco</th>
+                        <th>Good Virtues</th>
+                        <th>Cosmoderm</th>
+                        <th>Nuetraa</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Centella Asiatica</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Anti-inflammatory, healing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chamomile</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Calming, reduces redness</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cucumber</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Cooling, soothing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Green Tea</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Antioxidant, anti-irritant</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lavender</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Calming, antimicrobial</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Witch Hazel</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Astringent, soothing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Allantoin</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Skin healing, soothing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tea Tree</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Antimicrobial</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peppermint</strong></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td>Cooling sensation</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="winner-badge">🏆 VNI has the MOST soothing ingredients (7 total)</div>
+
+            <h3 style="margin-top: 40px;">Firming/Tightening Herbs Comparison</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>VNI</th>
+                        <th>Zelco</th>
+                        <th>Good Virtues</th>
+                        <th>Cosmoderm</th>
+                        <th>Nuetraa</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Manjakani</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td>Tightening, firming</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Witch Hazel</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td>Astringent, tightening</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Betel Leaf</strong></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="cross">❌</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td><span class="check">✅</span></td>
+                        <td>Traditional tightening</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="recommendation-box">
+                <h4>Total Balancing Benefits Summary</h4>
+                <div class="ingredient-list">
+                    <div class="ingredient-item positive">
+                        <strong>VNI:</strong> 7 ingredients (BEST)
+                    </div>
+                    <div class="ingredient-item positive">
+                        <strong>Cosmoderm:</strong> 6 ingredients
+                    </div>
+                    <div class="ingredient-item positive">
+                        <strong>Zelco:</strong> 5 ingredients
+                    </div>
+                    <div class="ingredient-item positive">
+                        <strong>Nuetraa:</strong> 5 ingredients
+                    </div>
+                    <div class="ingredient-item positive">
+                        <strong>Good Virtues:</strong> 4 ingredients
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 15: What Your Product Needs to Win -->
+        <div class="section">
+            <h2><span class="emoji">🎯</span>What Our Product Needs to Win</h2>
+
+            <div class="highlight-box" style="background: linear-gradient(135deg, #ffd6e8 0%, #e8f4ff 100%);">
+                <h3 style="color: #a66b96; margin-top: 0;">MUST-ADD to VNI Formula</h3>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>A. Hero Ingredient (UNIQUE) 🌟</h4>
+                <ul>
+                    <li><strong>Bakuchiol (0.5-1% concentration)</strong></li>
+                    <li>Low enough for intimate area sensitivity</li>
+                    <li>High enough for antibacterial efficacy</li>
+                    <li><span style="color: #82b8a8; font-weight: 600;">MARKET FIRST - NOBODY HAS THIS!</span></li>
+                </ul>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>B. Complete Traditional Herbs (Beat ALL Competitors)</h4>
+                <ul>
+                    <li>✅ Habbatus Sauda / Black Seed Oil (competitor: Good Virtues has this)</li>
+                    <li>✅ Daun Sirih / Betel Leaf Extract (competitors: Cosmoderm, Nuetraa have this)</li>
+                    <li>✅ Pegaga / Centella Asiatica (VNI already has this! ✅)</li>
+                    <li>✅ Manjakani / Oak Gall (competitors: Cosmoderm, Nuetraa have this)</li>
+                </ul>
+                <div class="winner-badge" style="margin-top: 15px;">You'll be the ONLY product with all 4 herbs!</div>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>C. Enhanced Balancing Herbs</h4>
+                <ul>
+                    <li>✅ Chamomile Extract - Add for extra soothing (competitor has this)</li>
+                    <li>✅ Hyaluronic Acid - For superior moisturizing (NOBODY has this!)</li>
+                    <li>✅ Witch Hazel - For firming (competitor has this)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Part 16: Upgraded Formula Competitive Advantage -->
+        <div class="section">
+            <h2><span class="emoji">🚀</span>Upgraded Formula Competitive Advantage</h2>
+
+            <div class="critical-box" style="background: linear-gradient(135deg, #e8f8f5 0%, #e8f4ff 100%); border-left-color: #82b8a8;">
+                <h3 style="color: #82b8a8;">IF We Upgrade VNI with ALL Required Ingredients:</h3>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature Category</th>
+                        <th>Your Upgraded Product</th>
+                        <th>Best Competitor</th>
+                        <th>Your Advantage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hero Ingredient</strong></td>
+                        <td><span class="check">✅</span> Bakuchiol</td>
+                        <td><span class="cross">❌</span> None have it</td>
+                        <td><span class="value-score">100% UNIQUE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Traditional Herbs</strong></td>
+                        <td><span class="check">✅</span> All 4 herbs (100%)</td>
+                        <td>40% (2/4 herbs)</td>
+                        <td><span class="value-score">2.5X BETTER</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Moisturizing</strong></td>
+                        <td><span class="check">✅</span> 8+ ingredients</td>
+                        <td>3-4 ingredients</td>
+                        <td><span class="value-score">2X BETTER</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Soothing</strong></td>
+                        <td><span class="check">✅</span> 10+ ingredients</td>
+                        <td>4-5 ingredients</td>
+                        <td><span class="value-score">2X BETTER</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Firming</strong></td>
+                        <td><span class="check">✅</span> 3 ingredients</td>
+                        <td>2 ingredients</td>
+                        <td><span class="value-score">SUPERIOR</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gentleness</strong></td>
+                        <td><span class="check">✅</span> Amino acid cleanser</td>
+                        <td>Sulfate-based</td>
+                        <td><span class="value-score">PREMIUM</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Part 17: Final Ingredient Checklist for OEM -->
+        <div class="section">
+            <h2><span class="emoji">📋</span>Final Ingredient Checklist for OEM</h2>
+
+            <div class="highlight-box">
+                <h3 style="color: #a66b96; margin-top: 0;">Email to VNI - Required Additions</h3>
+            </div>
+
+            <div class="recommendation-box" style="background: linear-gradient(135deg, #fff0f0 0%, #fff8f0 100%);">
+                <h4 style="color: #e57373;">📋 MANDATORY ADDITIONS:</h4>
+                <div class="ingredient-list">
+                    <div class="ingredient-item positive">
+                        ☐ Bakuchiol (0.5-1%) - Hero ingredient, antibacterial, must pass efficacy test
+                    </div>
+                    <div class="ingredient-item positive">
+                        ☐ Habbatus Sauda Oil / Black Seed Oil - Traditional healing
+                    </div>
+                    <div class="ingredient-item positive">
+                        ☐ Daun Sirih Extract / Betel Leaf - Traditional antimicrobial
+                    </div>
+                    <div class="ingredient-item positive">
+                        ☐ Manjakani Extract / Oak Gall (50-70%) - Traditional firming
+                    </div>
+                    <div class="ingredient-item positive" style="border-left-color: #82b8a8;">
+                        ✅ Centella Asiatica already present - No action needed!
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendation-box" style="background: linear-gradient(135deg, #e8f8f5 0%, #f0f8ff 100%);">
+                <h4 style="color: #82b8a8;">📋 HIGHLY RECOMMENDED ADDITIONS:</h4>
+                <div class="ingredient-list">
+                    <div class="ingredient-item positive">
+                        ☐ Chamomile Extract - Enhanced soothing
+                    </div>
+                    <div class="ingredient-item positive">
+                        ☐ Sodium Hyaluronate / Hyaluronic Acid - Superior hydration
+                    </div>
+                    <div class="ingredient-item positive">
+                        ☐ Witch Hazel Extract - Firming/tightening
+                    </div>
+                    <div class="ingredient-item positive">
+                        ☐ Lactobacillus Probiotic - Microbiome support
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendation-box">
+                <h4>📋 FORMULATION NOTES FOR OEM:</h4>
+                <ul>
+                    <li>Bakuchiol concentration must be gentle for intimate area (0.5-1% max)</li>
+                    <li>Must pass antibacterial efficacy test</li>
+                    <li>Overall pH must remain 5.0-5.5 for vaginal health</li>
+                    <li>All herbs should be cost-effective but effective concentrations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Part 18: Value Proposition Summary -->
+        <div class="section">
+            <h2><span class="emoji">💰</span>Value Proposition Summary</h2>
+
+            <h3>OUR PRODUCT vs MARKET</h3>
+
+            <div class="comparison-grid" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div class="recommendation-box">
+                    <h4>CURRENT BEST IN MARKET (Nuetraa)</h4>
+                    <ul style="margin-top: 15px;">
+                        <li>Probiotics ✅</li>
+                        <li>Traditional herbs (2/4) ✅</li>
+                        <li>Gynecologist tested ✅</li>
+                        <li>Awards ✅</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: #a66b96;">Price: ~RM25-30</p>
+                </div>
+
+                <div class="recommendation-box" style="background: linear-gradient(135deg, #e8f8f5 0%, #ffeef8 100%);">
+                    <h4>OUR PRODUCT (Upgraded VNI)</h4>
+                    <ul style="margin-top: 15px;">
+                        <li>✅ Bakuchiol (NOBODY ELSE HAS)</li>
+                        <li>✅ ALL 4 Traditional Herbs (100% vs 40%)</li>
+                        <li>✅ Probiotics</li>
+                        <li>✅ Premium Amino Acid Cleanser</li>
+                        <li>✅ Hyaluronic Acid (NOBODY ELSE HAS)</li>
+                        <li>✅ 10+ Soothing Herbs (most comprehensive)</li>
+                        <li>🎯 Can pursue gynecologist testing</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: #82b8a8;">Target: RM28-35 (justified!)</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 50px;">🎖️ Marketing Claims We Can Make</h3>
+
+            <div class="highlight-box" style="background: linear-gradient(135deg, #ffd6e8 0%, #e8f4ff 100%);">
+                <h3 style="color: #a66b96; margin-top: 0;">UNIQUE CLAIMS (Nobody Else Can Say This):</h3>
+                <div class="ingredient-list">
+                    <div class="ingredient-item positive">
+                        ✅ "With Bakuchiol - Nature's Gentle Retinol Alternative"
+                    </div>
+                    <div class="ingredient-item positive">
+                        ✅ "Complete Traditional 4-Herb Formula - Black Seed + Betel + Centella + Manjakani"
+                    </div>
+                    <div class="ingredient-item positive">
+                        ✅ "Premium Amino Acid Cleanser - Gentlest on Intimate Skin"
+                    </div>
+                    <div class="ingredient-item positive">
+                        ✅ "24-Hour Hydration with Hyaluronic Acid"
+                    </div>
+                    <div class="ingredient-item positive">
+                        ✅ "10+ Botanical Soothing Complex"
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="border-left-color: #8fa8c8;">
+                <h3 style="color: #6b8ca3; margin-top: 0;">Competitive Claims:</h3>
+                <div class="ingredient-list">
+                    <div class="ingredient-item positive">
+                        ✅ "With Probiotics for Microbiome Balance" (same as Nuetraa)
+                    </div>
+                    <div class="ingredient-item positive">
+                        ✅ "pH-Balanced for Intimate Care" (same as others)
+                    </div>
+                    <div class="ingredient-item positive">
+                        ✅ "SLS/SLES Free, Paraben Free" (same as others)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Summary -->
+        <div class="section">
+            <h2><span class="emoji">✅</span>SUMMARY: Our Winning Formula</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Requirement</th>
+                        <th>Status in Market</th>
+                        <th>Our Opportunity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Bakuchiol</strong></td>
+                        <td><span class="cross">❌</span> 0% have it</td>
+                        <td><span class="opportunity-badge">BE THE FIRST!</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>All 4 Traditional Herbs</strong></td>
+                        <td><span class="cross">❌</span> 0% have all 4</td>
+                        <td><span class="opportunity-badge">BE THE ONLY ONE!</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hyaluronic Acid</strong></td>
+                        <td><span class="cross">❌</span> 0% have it</td>
+                        <td><span class="opportunity-badge">BE THE FIRST!</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Amino Acid Cleanser</strong></td>
+                        <td><span class="cross">❌</span> 0% have it</td>
+                        <td><span class="opportunity-badge">BE THE ONLY ONE!</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Probiotics</strong></td>
+                        <td><span class="check">✅</span> 20% have it (Nuetraa)</td>
+                        <td><span class="winner-badge">Match the best</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="critical-box" style="background: linear-gradient(135deg, #ffd6e8 0%, #e8f4ff 100%); border-left-color: #82b8a8; margin-top: 40px;">
+                <h3 style="color: #a66b96; text-align: center; font-size: 1.8em; margin-top: 0;">OUR COMPETITIVE EDGE</h3>
+                <p style="text-align: center; font-size: 1.4em; margin-top: 20px; font-weight: 600; color: #82b8a8;">
+                    4 UNIQUE FEATURES + 1 COMPETITIVE FEATURE
+                </p>
+                <p style="text-align: center; font-size: 1.6em; margin-top: 20px; font-weight: 700; color: #a66b96;">
+                    = MARKET LEADER POTENTIAL! 🏆
+                </p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
